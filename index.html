@@ -3,98 +3,184 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bhabhi Ji Ki Rasoi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhabhi Ji Ki Rasoi | Order Online</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#fff8eb;color:#222;font-family:Arial,sans-serif}
-header{background:#173e2c;color:white;text-align:center;padding:22px}
-header h1{margin:8px}
-main{max-width:700px;margin:auto;padding:16px}
-.card{background:white;padding:16px;border-radius:14px;margin:12px 0}
-.item{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd;padding:13px 0;gap:10px}
-button{background:#173e2c;color:white;border:0;padding:11px 15px;border-radius:8px;font-size:15px}
-input,textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #ccc;border-radius:8px;font-size:16px}
+body{margin:0;background:#fff8eb;color:#252525;font-family:Arial,sans-serif}
+header{background:#173e2c;color:white;text-align:center;padding:25px 12px}
+header h1{margin:5px;font-size:29px}
+header p{margin:8px;color:#f5dfaa}
+main{max-width:720px;margin:auto;padding:15px}
 h2{color:#173e2c}
-.price{font-weight:bold}
+.card{background:white;padding:15px;border-radius:13px;margin:12px 0;box-shadow:0 2px 8px #00000012}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #eee;padding:13px 0}
+.item:last-child{border:0}
+.item p{margin:5px 0;color:#777;font-size:13px}
+.price{font-weight:bold;color:#173e2c}
+button{background:#173e2c;color:white;border:0;border-radius:7px;padding:10px 13px;font-size:14px;cursor:pointer}
+button:active{opacity:.8}
+.qty{display:flex;align-items:center;gap:9px}
+.qty button{padding:6px 11px}
+input,textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #ccc;border-radius:8px;font-size:15px}
+.order{width:100%;background:#168b43;padding:15px;font-size:17px;font-weight:bold;margin-top:12px}
+.total{font-size:21px;color:#173e2c;font-weight:bold}
+footer{text-align:center;background:#173e2c;color:white;padding:20px;margin-top:25px}
+.small{font-size:13px;color:#777}
 </style>
 </head>
 <body>
+
 <header>
-<div style="font-size:40px">🍲</div>
-<h1>BHABHI JI KI RASOI</h1>
-घर जैसा स्वाद, हर निवाले में प्यार ❤️
+<h1>🍛 Bhabhi Ji Ki Rasoi</h1>
+<p>घर जैसा स्वाद, प्यार के साथ ❤️</p>
+<p>Fresh & Pure Vegetarian Food</p>
 </header>
+
 <main>
 <div class="card">
-<h2>स्वादिष्ट खाना अब आपके घर पर!</h2>
-100% Pure Veg • Freshly Prepared • Home Delivery
-</div>
-<div class="card">
 <h2>हमारा मेनू</h2>
+<p class="small">अपनी पसंद के आइटम चुनें और WhatsApp पर ऑर्डर करें।</p>
 <div id="menu"></div>
 </div>
+
 <div class="card">
-<h2>आपका Cart</h2>
-<div id="cart">अभी Cart खाली है।</div>
-<h3 id="total">Total: ₹0</h3>
+<h2>🛒 आपका Cart</h2>
+<div id="cart">अभी कोई आइटम नहीं चुना गया है।</div>
+<p class="total">कुल: ₹<span id="total">0</span></p>
 </div>
+
 <div class="card">
-<h2>Delivery Details</h2>
-<input id="name" placeholder="आपका नाम">
+<h2>📍 ऑर्डर की जानकारी</h2>
+<input id="customer" placeholder="आपका नाम">
 <input id="phone" type="tel" placeholder="मोबाइल नंबर">
-<textarea id="address" placeholder="पूरा डिलीवरी पता"></textarea>
-<button onclick="order()" style="width:100%;background:#168b45">Place Order on WhatsApp</button>
+<textarea id="address" rows="3" placeholder="पूरा डिलीवरी पता"></textarea>
+<textarea id="note" rows="2" placeholder="कोई विशेष निर्देश (वैकल्पिक)"></textarea>
+<button class="order" onclick="sendOrder()">📲 WhatsApp पर ऑर्डर करें</button>
+<p class="small">ऑर्डर भेजने के बाद WhatsApp में Send बटन जरूर दबाएँ।</p>
 </div>
-<p style="text-align:center">Thank you for choosing Bhabhi Ji Ki Rasoi ❤️</p>
 </main>
+
+<footer>
+<h3>Bhabhi Ji Ki Rasoi</h3>
+<p>धन्यवाद! ❤️</p>
+<p>📞 7985948675</p>
+</footer>
+
 <script>
-const products=[
-["Roti sabji",119],
-["Aloo Matar",99],
-["Plain Paratha Combo",99],
-["Boondi Raita",69],
-["Kheera Raita",89],
-["Mixed Raita",109],
-["Dal Tadka",119],
-["Plain Dal",99],
-["Poha",99],
-["Maggi",99],
-["Plain Maggi",79],
-["Fresh Green Salad",79],
-["Deshi Chokha",89],
-["Sweet Daliya",199]
+const products = [
+["Bhabhi Ji Special Thali",189,"Thali"],
+["Regular Thali",149,"Thali"],
+["Chawal Ki Poori Combo",119,"Thali"],
+["Roti",12,"Bread"],
+["Aloo Paratha",60,"Bread"],
+["Desi Ghee Paratha",30,"Bread"],
+["Plain Paratha",18,"Bread"],
+["Butter Roti",25,"Bread"],
+["Rice (500 ml)",79,"Rice"],
+["Jeera Rice",89,"Rice"],
+["Poori Sabji",105,"Snacks"],
+["Maggi",99,"Snacks"],
+["Plain Maggi",79,"Snacks"],
+["Dal Tadka",110,"Dal"],
+["Plain Dal",90,"Dal"],
+["Mixed Dal Tadka",129,"Dal"],
+["Matar Paneer Curry",169,"Main Course"],
+["Roti Sabji",119,"Thali"],
+["Aloo Matar Curry",99,"Main Course"],
+["Plain Paratha Combo",99,"Combo"],
+["Deshi Chokha",89,"Main Course"]
 ];
+
 let cart={};
-function show(){
-document.getElementById("menu").innerHTML=products.map((p,i)=>
-`<div class="item"><div><b>${p[0]}</b><br><span class="price">₹${p[1]}</span></div><button onclick="add(${i})">ADD +</button></div>`).join("");
+
+function showMenu(){
+let categories=[...new Set(products.map(p=>p[2]))];
+document.getElementById("menu").innerHTML=categories.map(cat=>`
+<h3 style="color:#173e2c;margin-top:22px">${cat}</h3>
+${products.map((p,i)=>p[2]===cat?`
+<div class="item">
+<div>
+<strong>${p[0]}</strong>
+<p class="price">₹${p[1]}</p>
+</div>
+<button onclick="add(${i})">+ Add</button>
+</div>`:"").join("")}
+`).join("");
 }
-function add(i){cart[i]=(cart[i]||0)+1;update();}
-function change(i,n){cart[i]=(cart[i]||0)+n;if(cart[i]<=0)delete cart[i];update();}
-function update(){
-let keys=Object.keys(cart);
-document.getElementById("cart").innerHTML=keys.length?keys.map(i=>
-`<div class="item">${products[i][0]} × ${cart[i]} <div><button onclick="change(${i},-1)">−</button> <button onclick="change(${i},1)">+</button></div></div>`).join(""):"अभी Cart खाली है।";
-let total=keys.reduce((s,i)=>s+products[i][1]*cart[i],0);
-document.getElementById("total").innerText="Total: ₹"+total;
+
+function add(i){
+cart[i]=(cart[i]||0)+1;
+showCart();
 }
-function order(){
-let name=document.getElementById("name").value.trim();
+
+function change(i,n){
+cart[i]=(cart[i]||0)+n;
+if(cart[i]<=0)delete cart[i];
+showCart();
+}
+
+function showCart(){
+let ids=Object.keys(cart);
+let html=ids.map(i=>`
+<div class="item">
+<div>
+<strong>${products[i][0]}</strong>
+<p>₹${products[i][1]} × ${cart[i]}</p>
+</div>
+<div class="qty">
+<button onclick="change(${i},-1)">−</button>
+<strong>${cart[i]}</strong>
+<button onclick="change(${i},1)">+</button>
+</div>
+</div>`).join("");
+
+document.getElementById("cart").innerHTML=
+html||"अभी कोई आइटम नहीं चुना गया है।";
+
+let total=ids.reduce((s,i)=>s+products[i][1]*cart[i],0);
+document.getElementById("total").innerText=total;
+}
+
+function sendOrder(){
+let ids=Object.keys(cart);
+if(!ids.length){alert("कृपया पहले मेनू से आइटम चुनें।");return;}
+
+let name=document.getElementById("customer").value.trim();
 let phone=document.getElementById("phone").value.trim();
 let address=document.getElementById("address").value.trim();
-let keys=Object.keys(cart);
-if(!keys.length){alert("पहले खाना चुनें");return;}
-if(!name||!phone||!address){alert("कृपया सभी जानकारी भरें");return;}
-if(!/^[6-9]\d{9}$/.test(phone)){alert("सही 10 अंकों का मोबाइल नंबर डालें");return;}
-let total=keys.reduce((s,i)=>s+products[i][1]*cart[i],0);
-let msg="नया ऑर्डर - Bhabhi Ji Ki Rasoi%0A";
-msg+="नाम: "+name+"%0Aमोबाइल: "+phone+"%0Aपता: "+address+"%0A%0A";
-keys.forEach(i=>{msg+=products[i][0]+" x "+cart[i]+" = ₹"+(products[i][1]*cart[i])+"%0A";});
-msg+="%0ATotal: ₹"+total;
-window.open("https://wa.me/917985948675?text="+encodeURIComponent(msg)," _blank");
+let note=document.getElementById("note").value.trim();
+
+if(!name||!phone||!address){
+alert("कृपया नाम, मोबाइल नंबर और पता भरें।");
+return;
 }
-show();
+
+let total=ids.reduce((s,i)=>s+products[i][1]*cart[i],0);
+
+let message=`🍛 *NEW ORDER - BHABHI JI KI RASOI*
+
+👤 नाम: ${name}
+📞 मोबाइल: ${phone}
+📍 पता: ${address}
+
+*ऑर्डर विवरण:*
+`;
+
+ids.forEach(i=>{
+message+=`\n${products[i][0]} × ${cart[i]} = ₹${products[i][1]*cart[i]}`;
+});
+
+message+=`\n\n*कुल बिल: ₹${total}*`;
+if(note)message+=`\nविशेष निर्देश: ${note}`;
+message+=`\n\nकृपया मेरा ऑर्डर कन्फर्म करें।`;
+
+let url="https://wa.me/917985948675?text="+encodeURIComponent(message);
+window.open(url,"_blank");
+}
+
+showMenu();
+showCart();
 </script>
 </body>
 </html>
